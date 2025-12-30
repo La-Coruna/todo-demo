@@ -1,0 +1,32 @@
+.plant-icon {
+  width: 36px;
+  height: 32px;
+}
+
+.plant-icon .soil-top {
+  fill: var(--soil-200);
+}
+
+.plant-icon .soil-left {
+  fill: var(--soil-500);
+}
+
+.plant-icon .soil-right {
+  fill: var(--soil-700);
+}
+
+.plant-icon .plant {
+  fill: var(--green-500);
+  stroke: var(--green-700);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.plant-icon .plant.tree {
+  fill: var(--green-700);
+  stroke: none;
+}
+
+.plant-icon.is-muted {
+  opacity: 0.6;
+}

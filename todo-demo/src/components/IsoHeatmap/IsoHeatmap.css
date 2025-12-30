@@ -1,0 +1,95 @@
+.iso-heatmap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0 16px;
+}
+
+.iso-heatmap svg {
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  display: block;
+}
+
+.iso-cube {
+  filter: drop-shadow(0 6px 8px rgba(20, 28, 16, 0.22));
+}
+
+.iso-cube.is-future {
+  opacity: 0.4;
+  filter: drop-shadow(0 4px 6px rgba(20, 28, 16, 0.18));
+}
+
+.iso-cube .cube-base-top {
+  fill: #eef0ea;
+}
+
+.iso-cube .cube-top {
+  fill: #9ad489;
+}
+
+.iso-cube .cube-left {
+  fill: #6aa56a;
+}
+
+.iso-cube .cube-right {
+  fill: #3f7d52;
+}
+
+.iso-cube[data-level='0'] .cube-base-top {
+  fill: #f1f1ec;
+}
+
+.iso-cube[data-level='1'] .cube-top {
+  fill: #b7de9f;
+}
+
+.iso-cube[data-level='1'] .cube-left {
+  fill: #83b985;
+}
+
+.iso-cube[data-level='1'] .cube-right {
+  fill: #5f9b73;
+}
+
+.iso-cube[data-level='2'] .cube-top {
+  fill: #9ad489;
+}
+
+.iso-cube[data-level='2'] .cube-left {
+  fill: #6aa56a;
+}
+
+.iso-cube[data-level='2'] .cube-right {
+  fill: #3f7d52;
+}
+
+.iso-cube[data-level='3'] .cube-top {
+  fill: #7cc06b;
+}
+
+.iso-cube[data-level='3'] .cube-left {
+  fill: #4f8f5f;
+}
+
+.iso-cube[data-level='3'] .cube-right {
+  fill: #2f6a4a;
+}
+
+.iso-cube[data-level='4'] .cube-top {
+  fill: #5aa25f;
+}
+
+.iso-cube[data-level='4'] .cube-left {
+  fill: #2f6a4a;
+}
+
+.iso-cube[data-level='4'] .cube-right {
+  fill: #1f4d36;
+}
+
+@media (max-width: 900px) {
+  .iso-heatmap svg {
+    min-width: 640px;
+  }
+}

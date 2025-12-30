@@ -1,0 +1,20 @@
+.day-cell {
+  width: var(--cell-size, 48px);
+  height: var(--cell-size, 48px);
+  background: transparent;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-cell:hover {
+  transform: translateY(-2px);
+}
+
+.day-cell.is-future {
+  opacity: 0.45;
+  filter: grayscale(0.3);
+}

@@ -1,0 +1,84 @@
+.iso-block {
+  width: 48px;
+  height: 48px;
+}
+
+.iso-block .block {
+  filter: drop-shadow(0 6px 6px rgba(22, 32, 18, 0.25));
+}
+
+.iso-block .tile-top {
+  fill: #eef0ea;
+}
+
+.iso-block .tile-left {
+  fill: #d7dcd1;
+}
+
+.iso-block .tile-right {
+  fill: #c7cec1;
+}
+
+.iso-block .block-left {
+  fill: #6aa56a;
+}
+
+.iso-block .block-right {
+  fill: #3f7d52;
+}
+
+.iso-block .block-top {
+  fill: #93cb7d;
+}
+
+.day-cell[data-level='1'] .iso-block .block-top {
+  fill: #b7de9f;
+}
+
+.day-cell[data-level='1'] .iso-block .block-left {
+  fill: #83b985;
+}
+
+.day-cell[data-level='1'] .iso-block .block-right {
+  fill: #5f9b73;
+}
+
+.day-cell[data-level='2'] .iso-block .block-top {
+  fill: #9ad489;
+}
+
+.day-cell[data-level='2'] .iso-block .block-left {
+  fill: #6aa56a;
+}
+
+.day-cell[data-level='2'] .iso-block .block-right {
+  fill: #3f7d52;
+}
+
+.day-cell[data-level='3'] .iso-block .block-top {
+  fill: #7cc06b;
+}
+
+.day-cell[data-level='3'] .iso-block .block-left {
+  fill: #4f8f5f;
+}
+
+.day-cell[data-level='3'] .iso-block .block-right {
+  fill: #2f6a4a;
+}
+
+.day-cell[data-level='4'] .iso-block .block-top {
+  fill: #5aa25f;
+}
+
+.day-cell[data-level='4'] .iso-block .block-left {
+  fill: #2f6a4a;
+}
+
+.day-cell[data-level='4'] .iso-block .block-right {
+  fill: #1f4d36;
+}
+
+.iso-block.is-muted {
+  opacity: 0.55;
+}
