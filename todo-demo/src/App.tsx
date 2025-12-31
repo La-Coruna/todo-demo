@@ -1,22 +1,31 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import './App.css'
 import { Calendar } from './components/Calendar/Calendar'
 import { sampleTodos } from './data/sampleTodos'
 import type { Todo } from './types'
+import { TodoList } from './components/TodoList/TodoList'
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>(sampleTodos)
-
-  const summary = useMemo(() => {
-    const completed = todos.filter((todo) => todo.completedAt !== null).length
-    return { total: todos.length, completed }
-  }, [todos])
 
   const toggleTodo = (id: string, done: boolean) => {
     const timestamp = done ? new Date().toISOString() : null
     setTodos((prev) =>
       prev.map((todo) => (todo.id === id ? { ...todo, completedAt: timestamp } : todo)),
     )
+  }
+
+  const addTodo = (title: string, importance: Todo['importance']) => {
+    const now = new Date().toISOString()
+    const newTodo: Todo = {
+      id: `todo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      title,
+      createdAt: now,
+      completedAt: null,
+      dueDate: null,
+      importance,
+    }
+    setTodos((prev) => [newTodo, ...prev])
   }
 
   return (
@@ -55,32 +64,7 @@ function App() {
       </header>
       <main className="panel">
         <Calendar weeks={12} todos={todos} />
-        <section className="todo-panel">
-          <div className="todo-header">
-            <h2>Today&apos;s Focus</h2>
-            <span className="todo-count">
-              {summary.completed}/{summary.total} done
-            </span>
-          </div>
-          <div className="todo-list" role="list">
-            {todos.map((todo) => {
-              const isDone = Boolean(todo.completedAt)
-              return (
-                <label key={todo.id} className={`todo-item${isDone ? ' is-done' : ''}`}>
-                  <input
-                    type="checkbox"
-                    checked={isDone}
-                    onChange={(event) => toggleTodo(todo.id, event.target.checked)}
-                  />
-                  <span className="todo-title">{todo.title}</span>
-                  {todo.importance && (
-                    <span className={`todo-tag is-${todo.importance}`}>{todo.importance}</span>
-                  )}
-                </label>
-              )
-            })}
-          </div>
-        </section>
+        <TodoList todos={todos} onToggle={toggleTodo} onAdd={addTodo} />
       </main>
     </div>
   )

@@ -2,6 +2,7 @@ import './Calendar.css'
 import { IsoHeatmap } from '../IsoHeatmap/IsoHeatmap'
 import type { Todo } from '../../types'
 import { buildDailySummaryMap } from '../../data/todoSummary'
+import { toDateKey } from '../../utils/dateKey'
 
 type CalendarProps = {
   weeks?: number
@@ -37,16 +38,14 @@ const getLevel = (completed: number) => {
 
 const makeEntries = (weeks: number, todos: Todo[]): DayEntry[] => {
   const today = startOfDay(new Date())
-  const start = startOfDay(addDays(today, -(weeks * DAY_COUNT - 1)))
-  while (start.getDay() !== 0) {
-    start.setDate(start.getDate() - 1)
-  }
+  const startOfWeek = addDays(today, -today.getDay())
+  const start = addDays(startOfWeek, -(weeks - 1) * DAY_COUNT)
   const total = weeks * DAY_COUNT
   const summaryMap = buildDailySummaryMap(todos, start, total)
   return Array.from({ length: total }, (_, index) => {
     const date = addDays(start, index)
     const isFuture = date.getTime() > today.getTime()
-    const key = date.toISOString().slice(0, 10)
+    const key = toDateKey(date)
     const completed = isFuture ? 0 : summaryMap.get(key) ?? 0
     return {
       date,

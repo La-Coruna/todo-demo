@@ -1,11 +1,7 @@
 import type { Todo } from '../types'
+import { toDateKey } from '../utils/dateKey'
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
-
-const toKey = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
-    date.getDate(),
-  ).padStart(2, '0')}`
 
 export const buildDailySummaryMap = (todos: Todo[], startDate: Date, totalDays: number) => {
   const summary = new Map<string, number>()
@@ -17,7 +13,7 @@ export const buildDailySummaryMap = (todos: Todo[], startDate: Date, totalDays: 
     if (!todo.completedAt) continue
     const completedDate = new Date(todo.completedAt)
     if (completedDate < start || completedDate >= end) continue
-    const key = toKey(completedDate)
+    const key = toDateKey(completedDate)
     summary.set(key, (summary.get(key) ?? 0) + 1)
   }
 
