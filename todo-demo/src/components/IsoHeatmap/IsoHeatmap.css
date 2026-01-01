@@ -1,7 +1,10 @@
 .iso-heatmap {
   width: 100%;
-  overflow-x: auto;
+  overflow: hidden;
   padding: 8px 0 16px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
 }
 
 .iso-heatmap svg {
@@ -9,6 +12,11 @@
   min-width: 760px;
   height: auto;
   display: block;
+  transform-origin: center;
+}
+
+.iso-heatmap:active {
+  cursor: grabbing;
 }
 
 .iso-cube {

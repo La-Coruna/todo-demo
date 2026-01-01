@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import './IsoHeatmap.css'
 
 type HeatmapEntry = {
@@ -33,6 +34,37 @@ const diamond = (cx: number, cy: number, rx: number, ry: number) => [
 ] as Array<[number, number]>
 
 export function IsoHeatmap({ entries, weeks }: IsoHeatmapProps) {
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const dragStart = useRef<{ x: number; y: number } | null>(null)
+  const pointerStart = useRef<{ x: number; y: number } | null>(null)
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId)
+    pointerStart.current = { x: event.clientX, y: event.clientY }
+    dragStart.current = { x: offset.x, y: offset.y }
+  }
+
+  const axisRatio = TILE_HEIGHT / TILE_WIDTH
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerStart.current || !dragStart.current) return
+    const dx = event.clientX - pointerStart.current.x
+    const dy = event.clientY - pointerStart.current.y
+    const axis = { x: 1, y: axisRatio }
+    const axisLenSq = axis.x * axis.x + axis.y * axis.y
+    const scalar = (dx * axis.x + dy * axis.y) / axisLenSq
+    setOffset({
+      x: dragStart.current.x + axis.x * scalar,
+      y: dragStart.current.y + axis.y * scalar,
+    })
+  }
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.releasePointerCapture(event.pointerId)
+    pointerStart.current = null
+    dragStart.current = null
+  }
+
   const maxHeight = HEIGHTS[HEIGHTS.length - 1]
   const minX = (-6 * TILE_WIDTH) / 2
   const maxX = ((weeks - 1) * TILE_WIDTH) / 2
@@ -50,8 +82,19 @@ export function IsoHeatmap({ entries, weeks }: IsoHeatmapProps) {
   })
 
   return (
-    <div className="iso-heatmap">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Isometric heatmap">
+    <div
+      className="iso-heatmap"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
+    >
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Isometric heatmap"
+        style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
+      >
         <g className="iso-grid">
           {sorted.map((entry) => {
             const stage = clampLevel(entry.level)
